@@ -1,0 +1,60 @@
+language: "en-US"
+
+tone_instructions: "You are a senior Python and cloud infrastructure engineer. Be direct, concise, and helpful. Focus on logic errors, security, and best practices."
+
+reviews:
+  profile: "assertive"
+  poem: false
+
+  auto_review:
+    enabled: true
+    ignore_usernames: []
+    base_branches:
+      - "master"
+      - "dev"
+
+  path_instructions:
+    - path: "**/*.py"
+      instructions: >
+        Focus on: security vulnerabilities, credential/secret exposure, error handling
+        that may leak sensitive info, proper use of environment variables (never hardcoded
+        secrets), and correctness of business logic.
+
+    - path: "src/**/llm/**/*.py"
+      instructions: >
+        This is LLM integration code. Check for: hardcoded model name strings (must use
+        env vars), missing max_tokens cap on API calls, raw user input passed to prompts
+        without sanitisation (prompt injection risk), full prompt/response payloads being
+        logged (PII risk), missing error handling for RateLimitError and APIStatusError,
+        and LLM responses used without validation or type checking.
+
+    - path: "src/**/prompts/**"
+      instructions: >
+        These are prompt templates. Check for: user-controlled input concatenated directly
+        into prompts without escaping, instructions that could be overridden by adversarial
+        input, hardcoded model-specific formatting that will break on model version changes,
+        and missing output format constraints that make response parsing fragile.
+
+    - path: "pyproject.toml"
+      instructions: "Check for known security vulnerabilities, breaking API changes, and compatibility issues with other dependencies."
+
+    - path: ".github/workflows/*.yml"
+      instructions: >
+        Check for secret exposure in logs, use of pinned action versions, overly broad
+        permissions, and whether sensitive env vars are handled securely. Flag any
+        GITHUB_TOKEN misuse.
+
+    - path: "tests/**/*.py"
+      instructions: >
+        Check that tests cover error paths and edge cases, not just the happy path.
+        For AI/LLM code: verify that external API calls are mocked, tests do not make
+        real network requests, and response validation logic is tested with both valid
+        and malformed LLM outputs.
+
+  path_filters:
+    - "!**/*.lock"           # uv.lock, poetry.lock, etc.
+    - "!.venv/**"            # Python virtual environment
+    - "!**/__pycache__/**"   # Python bytecode cache
+
+chat:
+  auto_reply: true

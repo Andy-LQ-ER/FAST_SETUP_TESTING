@@ -1,0 +1,9 @@
+blank_issues_enabled: false
+
+contact_links:
+  - name: Engineering Standards (Confluence)
+    url: https://your-org.atlassian.net/wiki/spaces/ENG/pages/your-page-id
+    about: Company engineering standards and documentation for this template
+  - name: Engineering Slack — #engineering-standards
+    url: https://your-org.slack.com/archives/your-channel-id
+    about: Ask questions or discuss changes to the template

@@ -1,0 +1,29 @@
+Proprietary and Confidential
+
+Copyright (c) 2025 EdgeRed. All rights reserved.
+
+This repository contains EdgeRed-authored software and third-party components
+under their respective licenses.
+
+The EdgeRed-authored source code (everything not listed under "Third-Party
+Components" below) is the exclusive property of EdgeRed. Unauthorized copying,
+distribution, modification, or use of that material, in whole or in part, is
+strictly prohibited without the prior written permission of EdgeRed. It is
+intended for internal use only by authorized employees and contractors of EdgeRed.
+
+Third-Party Components
+----------------------
+Bundled third-party artifacts carry their own licenses and are NOT covered by
+the proprietary notice above. License files for these components can be found
+at the paths listed:
+
+  - Terraform providers (downloaded by `terraform init`):
+      terraform/.terraform/providers/*/*/LICENSE
+      (e.g., the GitHub Terraform provider is MIT-licensed by HashiCorp)
+
+  - Python packages (local virtualenv only, not bundled in this repository):
+      After running `uv sync`, license files for installed packages can be
+      found locally at .venv/lib/python*/site-packages/*/LICENSE*
+      (each package retains its own license as declared in pyproject.toml)
+
+Refer to the individual license files for the terms governing those components.
